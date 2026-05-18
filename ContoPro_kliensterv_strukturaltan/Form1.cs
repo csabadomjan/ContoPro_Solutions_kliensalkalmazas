@@ -298,22 +298,37 @@ namespace ContoPro_kliensterv_strukturaltan
                 _customers.Clear();
                 _customers.AddRange(groupedCustomers);
                 */
-                var groupedCustomers = _customers
-                    .Where(c => !string.IsNullOrWhiteSpace(c.CompanyName))
-                    .GroupBy(c => new { c.CompanyName, c.ServiceName })
-                    .Select(g => new CustomerWorkload
-                    {
-                        Id = Math.Abs($"{g.Key.CompanyName}-{g.Key.ServiceName}".GetHashCode()),
-                        CompanyName = g.Key.CompanyName,
-                        ServiceName = g.Key.ServiceName,
-                        EstimatedHours = g.Sum(x => x.EstimatedHours),
-                        AssignedAccountantName = string.Empty
-                    })
-                    .ToList();
+               
 
-                _customers.Clear();
-                _customers.AddRange(groupedCustomers);
+                //INNEN EMELTEM KI
             }
+
+            //KIEMELÉS KEZDETE
+            //kiemeltem ezt a lista létrehozást a foreach-en kívülre
+            //így nem fut le minden iterációnal
+            var groupedCustomers = _customers
+                   .Where(c => !string.IsNullOrWhiteSpace(c.CompanyName))
+                   .GroupBy(c => new { c.CompanyName, c.ServiceName })
+                   .Select(g => new CustomerWorkload
+                   {
+                       Id = Math.Abs($"{g.Key.CompanyName}-{g.Key.ServiceName}".GetHashCode()),
+                       CompanyName = g.Key.CompanyName,
+                       ServiceName = g.Key.ServiceName,
+                       EstimatedHours = g.Sum(x => x.EstimatedHours),
+                       AssignedAccountantName = string.Empty
+                   })
+                   .ToList();
+
+
+
+            _customers.Clear();
+            _customers.AddRange(groupedCustomers);
+
+            _customersGrid.DataSource = groupedCustomers;
+            //KIEMELÉS VÉGE
+
+
+
 
             BindData();
             RefreshSummary();
