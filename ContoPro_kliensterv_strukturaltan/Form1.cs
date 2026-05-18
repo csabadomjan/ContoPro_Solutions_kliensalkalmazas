@@ -214,6 +214,15 @@ namespace ContoPro_kliensterv_strukturaltan
 
         private async Task SyncFromApiAsync()
         {
+            using (BeginAPI beginAPI = new BeginAPI())
+            {
+                // Megjelenítjük modális ablakként. 
+                // A kód itt megáll, amíg a felhasználó meg nem nyomja az OK gombot.
+                beginAPI.ShowDialog();
+                // Showdialog lehet user szempontból jobb lenne, de ígyis sokáig tart az API hívás
+                //ne pazaroljuk szegény felhasználó idejét a szükségesnél tovább
+            }
+
             const string serviceProductTypeId = "4679e907-9844-424e-9959-b9709a185bc7";
             const string apiKey = "1-60e5eadc-ae58-49e7-a507-a10299599f5a";
             const string baseUrl = "http://20.123.44.72/DesktopModules/Hotcakes/API/rest/v1";
