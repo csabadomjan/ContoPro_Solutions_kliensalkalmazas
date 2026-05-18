@@ -11,6 +11,8 @@
         public string UserEmail { get; set; } = string.Empty;
         public HotcakesAddressDto? BillingAddress { get; set; }
         public List<HotcakesOrderItemDto> Items { get; set; } = new();
+
+        //public float GrandTotal { get; set; }
     }
 
     public sealed class HotcakesAddressDto

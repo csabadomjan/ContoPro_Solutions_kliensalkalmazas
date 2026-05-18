@@ -257,7 +257,13 @@ namespace ContoPro_kliensterv_strukturaltan
                     if (!serviceProducts.TryGetValue(item.ProductId, out var product))
                         continue;
 
+                    //if (product.ProductName == "Teljeskörû könyvelés")
+                    //    int estimatedHours = orderDetails.Content.GrandTotal / 2000;
+                    //else
                     var estimatedHours = EstimateHoursFromProductName(product.ProductName) * item.Quantity;
+
+                   
+                    
 
                     _customers.Add(new CustomerWorkload
                     {
@@ -331,6 +337,7 @@ namespace ContoPro_kliensterv_strukturaltan
             if (!string.IsNullOrWhiteSpace(fullName))
                 return fullName;
 
+
             return order.UserEmail;
         }
 
@@ -352,6 +359,9 @@ namespace ContoPro_kliensterv_strukturaltan
 
             if (lower.Contains("workshop"))
                 return 4;
+
+            if (lower.Contains("teljeskörû")) // bálint
+                return 20;
 
             return 2;
         }
